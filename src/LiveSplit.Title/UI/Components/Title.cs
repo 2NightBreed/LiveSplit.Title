@@ -404,7 +404,15 @@ public class Title : IComponent
 
         if (Settings.ShowAttemptCount && Settings.ShowFinishedRunsCount)
         {
-            AttemptCountLabel.Text = string.Format("{0}/{1}", totalFinishedRunsCount, state.Run.AttemptCount);
+            if (state.Run.AttemptCount == 0)
+            {
+                AttemptCountLabel.Text = string.Format("{0}/{1} (0.00%)", totalFinishedRunsCount, state.Run.AttemptCount);
+            }
+            else
+            {
+                var completionPercentage = (double)totalFinishedRunsCount / state.Run.AttemptCount * 100;
+                AttemptCountLabel.Text = string.Format("{0}/{1} ({2:F2}%)", totalFinishedRunsCount, state.Run.AttemptCount, completionPercentage);
+            }
         }
         else if (Settings.ShowAttemptCount)
         {
